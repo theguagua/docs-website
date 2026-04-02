@@ -1,0 +1,146 @@
+---
+import '../styles/global.css';
+---
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>安装 - DUI 设计系统</title>
+  </head>
+  <body>
+    <div class="doc-layout">
+      <header class="doc-header">
+        <div style="display: flex; align-items: center;">
+          <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+          <div class="logo">📚 DUI Docs</div>
+        </div>
+        <input type="text" class="search-box" placeholder="搜索文档…" />
+      </header>
+
+      <aside class="doc-sidebar" id="sidebar">
+        <nav>
+          <div class="nav-group">
+            <div class="nav-group-title">开始</div>
+            <a href="/" class="nav-link">简介</a>
+            <a href="/installation" class="nav-link active">安装</a>
+            <a href="/quickstart" class="nav-link">快速开始</a>
+          </div>
+
+          <div class="nav-group">
+            <div class="nav-group-title">核心</div>
+            <a href="/components" class="nav-link">组件</a>
+            <a href="/theming" class="nav-link">主题</a>
+            <a href="/layout" class="nav-link">布局</a>
+          </div>
+
+          <div class="nav-group">
+            <div class="nav-group-title">进阶</div>
+            <a href="/performance" class="nav-link">性能优化</a>
+            <a href="/accessibility" class="nav-link">无障碍</a>
+            <a href="/contributing" class="nav-link">贡献指南</a>
+          </div>
+        </nav>
+      </aside>
+
+      <!-- Overlay for mobile -->
+      <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+      <main class="doc-main">
+        <article class="doc-content">
+          <h1 class="doc-title">安装</h1>
+
+          <p>DUI 支持多种包管理器，选择你喜欢的即可。</p>
+
+          <h2>系统要求</h2>
+          <ul>
+            <li>Node.js 18+</li>
+            <li>React 18+ / Vue 3+ / Solid.js 1.0+</li>
+          </ul>
+
+          <h2>使用 npm</h2>
+          <pre><code>{`npm install @dui/core @dui/react`}</code></pre>
+
+          <h2>使用 yarn</h2>
+          <pre><code>{`yarn add @dui/core @dui/react`}</code></pre>
+
+          <h2>使用 pnpm</h2>
+          <pre><code>{`pnpm add @dui/core @dui/react`}</code></pre>
+
+          <div class="callout warning">
+            <strong>注意：</strong> @dui/core 是必选依赖，包含所有样式和基础逻辑。@dui/react 是针对 React 的组件封装。
+          </div>
+
+          <h2>安装扩展包</h2>
+          <p>如果你需要图表、日期选择器等高级组件，可以安装扩展：</p>
+
+          <pre><code>{`npm install @dui/extension-charts @dui/extension-dates`}</code></pre>
+
+          <h2>验证安装</h2>
+          <p>创建一个简单的测试文件来验证是否安装成功：</p>
+
+          <pre><code>{`import { Button } from '@dui/react';
+import '@dui/core/dist/style.css';
+
+export default function Test() {
+  return <Button variant="primary">Hello DUI</Button>;
+}`}</code></pre>
+
+          <div class="callout success">
+            <strong>完成！</strong> 如果按钮正常显示，说明安装成功。接下来继续阅读 <a href="/quickstart">快速开始</a>。
+          </div>
+
+          <nav class="doc-nav">
+            <a href="/" class="doc-nav-link">
+              <span class="doc-nav-label">← 上一页</span>
+              <span class="doc-nav-title">简介</span>
+            </a>
+            <a href="/quickstart" class="doc-nav-link" style="text-align: right;">
+              <span class="doc-nav-label">下一页 →</span>
+              <span class="doc-nav-title">快速开始</span>
+            </a>
+          </nav>
+        </article>
+      </main>
+    </div>
+
+    <script set:html={`      (function() {
+        const menuToggle = document.getElementById('menuToggle');
+        const sidebar = document.getElementById('sidebar');
+        const overlay = document.getElementById('sidebarOverlay');
+        
+        if (!menuToggle || !sidebar) return;
+
+        function toggleMenu() {
+          menuToggle.classList.toggle('active');
+          sidebar.classList.toggle('active');
+          overlay.classList.toggle('active');
+          document.body.style.overflow = sidebar.classList.contains('active') ? 'hidden' : '';
+        }
+
+        menuToggle.addEventListener('click', toggleMenu);
+        overlay.addEventListener('click', toggleMenu);
+
+        const navLinks = sidebar.querySelectorAll('.nav-link');
+        navLinks.forEach(link => {
+          link.addEventListener('click', function() {
+            if (window.innerWidth <= 768) {
+              toggleMenu();
+            }
+          });
+        });
+
+        document.addEventListener('keydown', function(e) {
+          if (e.key === 'Escape' && sidebar.classList.contains('active')) {
+            toggleMenu();
+          }
+        });
+      })();
+    `} />
+  </body>
+</html>

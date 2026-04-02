@@ -1,0 +1,155 @@
+---
+import '../styles/global.css';
+---
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>快速开始 - DUI 设计系统</title>
+  </head>
+  <body>
+    <div class="doc-layout">
+      <header class="doc-header">
+        <div style="display: flex; align-items: center;">
+          <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+          <div class="logo">📚 DUI Docs</div>
+        </div>
+        <input type="text" class="search-box" placeholder="搜索文档…" />
+      </header>
+
+      <aside class="doc-sidebar" id="sidebar">
+        <nav>
+          <div class="nav-group">
+            <div class="nav-group-title">开始</div>
+            <a href="/" class="nav-link">简介</a>
+            <a href="/installation" class="nav-link">安装</a>
+            <a href="/quickstart" class="nav-link active">快速开始</a>
+          </div>
+
+          <div class="nav-group">
+            <div class="nav-group-title">核心</div>
+            <a href="/components" class="nav-link">组件</a>
+            <a href="/theming" class="nav-link">主题</a>
+            <a href="/layout" class="nav-link">布局</a>
+          </div>
+
+          <div class="nav-group">
+            <div class="nav-group-title">进阶</div>
+            <a href="/performance" class="nav-link">性能优化</a>
+            <a href="/accessibility" class="nav-link">无障碍</a>
+            <a href="/contributing" class="nav-link">贡献指南</a>
+          </div>
+        </nav>
+      </aside>
+
+      <!-- Overlay for mobile -->
+      <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+      <main class="doc-main">
+        <article class="doc-content">
+          <h1 class="doc-title">快速开始</h1>
+
+          <p>让我们在 5 分钟内创建一个 DUI 应用。</p>
+
+          <h2>1. 初始化项目</h2>
+          <p>如果你是新项目，推荐使用官方脚手架：</p>
+
+          <pre><code>{`npx create-dui@latest my-app
+cd my-app
+npm install
+npm run dev`}</code></pre>
+
+          <h2>2. 手动集成</h2>
+          <p>如果你想在现有项目中添加 DUI：</p>
+
+          <pre><code>{`import { Button, Card, Input } from '@dui/react';
+import '@dui/core/dist/style.css';
+
+export default function App() {
+  return (
+    <div className="container">
+      <Card>
+        <h2>欢迎使用 DUI</h2>
+        <Input placeholder="输入内容…" />
+        <Button variant="primary">提交</Button>
+      </Card>
+    </div>
+  );
+}`}</code></pre>
+
+          <h2>3. 配置主题（可选）</h2>
+          <p>在 <code>src/styles/dui.css</code> 中自定义主题：</p>
+
+          <pre><code>{`:root {
+  --dui-primary: #8b5cf6;
+  --dui-radius-md: 16px;
+  --dui-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}`}</code></pre>
+
+          <h2>4. 启动开发服务器</h2>
+          <pre><code>{`npm run dev`}</code></pre>
+
+          <p>访问 <code>http://localhost:3000</code>，你的 DUI 应用就跑起来了！</p>
+
+          <div class="callout info">
+            <strong>下一步：</strong> 了解 <a href="/components">组件库</a> 的所有可用组件，或者阅读 <a href="/theming">主题定制</a> 指南。
+          </div>
+
+          <nav class="doc-nav">
+            <a href="/installation" class="doc-nav-link">
+              <span class="doc-nav-label">← 上一页</span>
+              <span class="doc-nav-title">安装</span>
+            </a>
+            <a href="/components" class="doc-nav-link" style="text-align: right;">
+              <span class="doc-nav-label">下一页 →</span>
+              <span class="doc-nav-title">组件</span>
+            </a>
+          </nav>
+        </article>
+      </main>
+    </div>
+
+    <script>
+      //<![CDATA[
+      (function() {
+        const menuToggle = document.getElementById('menuToggle');
+        const sidebar = document.getElementById('sidebar');
+        const overlay = document.getElementById('sidebarOverlay');
+        
+        if (!menuToggle || !sidebar) return;
+
+        function toggleMenu() {
+          menuToggle.classList.toggle('active');
+          sidebar.classList.toggle('active');
+          overlay.classList.toggle('active');
+          document.body.style.overflow = sidebar.classList.contains('active') ? 'hidden' : '';
+        }
+
+        menuToggle.addEventListener('click', toggleMenu);
+        overlay.addEventListener('click', toggleMenu);
+
+        const navLinks = sidebar.querySelectorAll('.nav-link');
+        navLinks.forEach(link => {
+          link.addEventListener('click', function() {
+            if (window.innerWidth <= 768) {
+              toggleMenu();
+            }
+          });
+        });
+
+        document.addEventListener('keydown', function(e) {
+          if (e.key === 'Escape' && sidebar.classList.contains('active')) {
+            toggleMenu();
+          }
+        });
+      })();
+      //]]>
+    </script>
+  </body>
+</html>

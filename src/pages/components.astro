@@ -1,0 +1,175 @@
+---
+import '../styles/global.css';
+---
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>组件 - DUI 设计系统</title>
+  </head>
+  <body>
+    <div class="doc-layout">
+      <header class="doc-header">
+        <div style="display: flex; align-items: center;">
+          <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+          <div class="logo">📚 DUI Docs</div>
+        </div>
+        <input type="text" class="search-box" placeholder="搜索文档…" />
+      </header>
+
+      <aside class="doc-sidebar" id="sidebar">
+        <nav>
+          <div class="nav-group">
+            <div class="nav-group-title">开始</div>
+            <a href="/" class="nav-link">简介</a>
+            <a href="/installation" class="nav-link">安装</a>
+            <a href="/quickstart" class="nav-link">快速开始</a>
+          </div>
+
+          <div class="nav-group">
+            <div class="nav-group-title">核心</div>
+            <a href="/components" class="nav-link active">组件</a>
+            <a href="/theming" class="nav-link">主题</a>
+            <a href="/layout" class="nav-link">布局</a>
+          </div>
+
+          <div class="nav-group">
+            <div class="nav-group-title">进阶</div>
+            <a href="/performance" class="nav-link">性能优化</a>
+            <a href="/accessibility" class="nav-link">无障碍</a>
+            <a href="/contributing" class="nav-link">贡献指南</a>
+          </div>
+        </nav>
+      </aside>
+
+      <!-- Overlay for mobile -->
+      <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+      <main class="doc-main">
+        <article class="doc-content">
+          <h1 class="doc-title">组件</h1>
+
+          <p>DUI 提供 30+ 高质量组件，覆盖大多数 UI 场景。以下是核心组件概览：</p>
+
+          <h2>基础组件</h2>
+          <ul>
+            <li><code>Button</code> - 按钮，支持多种变体和尺寸</li>
+            <li><code>Input</code> - 文本输入框</li>
+            <li><code>Select</code> - 下拉选择</li>
+            <li><code>Checkbox</code> - 复选框</li>
+            <li><code>Radio</code> - 单选框</li>
+            <li><code>Textarea</code> - 多行文本</li>
+          </ul>
+
+          <h2>数据展示</h2>
+          <ul>
+            <li><code>Table</code> - 表格，支持排序、筛选</li>
+            <li><code>Card</code> - 卡片容器</li>
+            <li><code>Badge</code> - 徽章标签</li>
+            <li><code>Avatar</code> - 头像</li>
+            <li><code>Progress</code> - 进度条</li>
+            <li><code>Skeleton</code> - 骨架屏</li>
+          </ul>
+
+          <h2>布局</h2>
+          <ul>
+            <li><code>Grid</code> - 响应式网格</li>
+            <li><code>Flex</code> - Flex 容器</li>
+            <li><code>Stack</code> - 堆叠布局</li>
+            <li><code>Divider</code> - 分割线</li>
+            <li><code>Container</code> - 容器</li>
+          </ul>
+
+          <h2>反馈</h2>
+          <ul>
+            <li><code>Alert</code> - 警告提示</li>
+            <li><code>Toast</code> - 消息通知</li>
+            <li><code>Modal</code> - 模态框</li>
+            <li><code>Tooltip</code> - 工具提示</li>
+            <li><code>Progress</code> - 进度指示器</li>
+          </ul>
+
+          <div class="callout info">
+            <strong>API 文档：</strong> 每个组件都支持完整的 TypeScript 类型定义。查看 <a href="/api/button">Button API</a> 示例。
+          </div>
+
+          <h2>使用示例</h2>
+          <pre><code>{`import { Button, Card, Input } from '@dui/react';
+
+function Example() {
+  return (
+    <Card>
+      <Input placeholder="请输入…" />
+      <Button variant="primary">确定</Button>
+    </Card>
+  );
+}`}</code></pre>
+
+          <h2>自定义组件</h2>
+          <p>DUI 支持通过 <code>createComponent</code> 创建自定义组件，自动获得主题和样式：</p>
+
+          <pre><code>{`import { createComponent } from '@dui/core';
+
+const MyButton = createComponent('button', {
+  base: 'px-4 py-2 rounded',
+  variants: {
+    primary: 'bg-blue-600 text-white',
+    secondary: 'bg-gray-200 text-gray-800'
+  }
+});`}</code></pre>
+
+          <nav class="doc-nav">
+            <a href="/quickstart" class="doc-nav-link">
+              <span class="doc-nav-label">← 上一页</span>
+              <span class="doc-nav-title">快速开始</span>
+            </a>
+            <a href="/theming" class="doc-nav-link" style="text-align: right;">
+              <span class="doc-nav-label">下一页 →</span>
+              <span class="doc-nav-title">主题</span>
+            </a>
+          </nav>
+        </article>
+      </main>
+    </div>
+
+    <script set:html={`      (function() {
+        const menuToggle = document.getElementById('menuToggle');
+        const sidebar = document.getElementById('sidebar');
+        const overlay = document.getElementById('sidebarOverlay');
+        
+        if (!menuToggle || !sidebar) return;
+
+        function toggleMenu() {
+          menuToggle.classList.toggle('active');
+          sidebar.classList.toggle('active');
+          overlay.classList.toggle('active');
+          document.body.style.overflow = sidebar.classList.contains('active') ? 'hidden' : '';
+        }
+
+        menuToggle.addEventListener('click', toggleMenu);
+        overlay.addEventListener('click', toggleMenu);
+
+        const navLinks = sidebar.querySelectorAll('.nav-link');
+        navLinks.forEach(link => {
+          link.addEventListener('click', function() {
+            if (window.innerWidth <= 768) {
+              toggleMenu();
+            }
+          });
+        });
+
+        document.addEventListener('keydown', function(e) {
+          if (e.key === 'Escape' && sidebar.classList.contains('active')) {
+            toggleMenu();
+          }
+        });
+      })();
+    `} />
+  </body>
+</html>

@@ -1,0 +1,186 @@
+---
+import '../styles/global.css';
+---
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>主题 - DUI 设计系统</title>
+  </head>
+  <body>
+    <div class="doc-layout">
+      <header class="doc-header">
+        <div style="display: flex; align-items: center;">
+          <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+          <div class="logo">📚 DUI Docs</div>
+        </div>
+        <input type="text" class="search-box" placeholder="搜索文档…" />
+      </header>
+
+      <aside class="doc-sidebar" id="sidebar">
+        <nav>
+          <div class="nav-group">
+            <div class="nav-group-title">开始</div>
+            <a href="/" class="nav-link">简介</a>
+            <a href="/installation" class="nav-link">安装</a>
+            <a href="/quickstart" class="nav-link">快速开始</a>
+          </div>
+
+          <div class="nav-group">
+            <div class="nav-group-title">核心</div>
+            <a href="/components" class="nav-link">组件</a>
+            <a href="/theming" class="nav-link active">主题</a>
+            <a href="/layout" class="nav-link">布局</a>
+          </div>
+
+          <div class="nav-group">
+            <div class="nav-group-title">进阶</div>
+            <a href="/performance" class="nav-link">性能优化</a>
+            <a href="/accessibility" class="nav-link">无障碍</a>
+            <a href="/contributing" class="nav-link">贡献指南</a>
+          </div>
+        </nav>
+      </aside>
+
+      <!-- Overlay for mobile -->
+      <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+      <main class="doc-main">
+        <article class="doc-content">
+          <h1 class="doc-title">主题定制</h1>
+
+          <p>DUI 使用 CSS 变量实现主题系统，你可以轻松覆盖默认样式。</p>
+
+          <h2>主题变量</h2>
+          <table style="width: 100%; border-collapse: collapse; margin: 1rem 0;">
+            <thead>
+              <tr style="background: #f1f5f9; text-align: left;">
+                <th style="padding: 0.75rem; border-bottom: 2px solid #e2e8f0;">变量名</th>
+                <th style="padding: 0.75rem; border-bottom: 2px solid #e2e8f0;">默认值</th>
+                <th style="padding: 0.75rem; border-bottom: 2px solid #e2e8f0;">说明</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td style="padding: 0.75rem; border-bottom: 1px solid #e2e8f0;"><code>--dui-primary</code></td>
+                <td style="padding: 0.75rem; border-bottom: 1px solid #e2e8f0;"><code>#3b82f6</code></td>
+                <td style="padding: 0.75rem; border-bottom: 1px solid #e2e8f0;">主色调</td>
+              </tr>
+              <tr>
+                <td style="padding: 0.75rem; border-bottom: 1px solid #e2e8f0;"><code>--dui-radius-sm</code></td>
+                <td style="padding: 0.75rem; border-bottom: 1px solid #e2e8f0;"><code>4px</code></td>
+                <td style="padding: 0.75rem; border-bottom: 1px solid #e2e8f0;">小圆角</td>
+              </tr>
+              <tr>
+                <td style="padding: 0.75rem; border-bottom: 1px solid #e2e8f0;"><code>--dui-radius-md</code></td>
+                <td style="padding: 0.75rem; border-bottom: 1px solid #e2e8f0;"><code>8px</code></td>
+                <td style="padding: 0.75rem; border-bottom: 1px solid #e2e8f0;">中圆角</td>
+              </tr>
+              <tr>
+                <td style="padding: 0.75rem; border-bottom: 1px solid #e2e8f0;"><code>--dui-radius-lg</code></td>
+                <td style="padding: 0.75rem; border-bottom: 1px solid #e2e8f0;"><code>12px</code></td>
+                <td style="padding: 0.75rem; border-bottom: 1px solid #e2e8f0;">大圆角</td>
+              </tr>
+              <tr>
+                <td style="padding: 0.75rem; border-bottom: 1px solid #e2e8f0;"><code>--dui-font-base</code></td>
+                <td style="padding: 0.75rem; border-bottom: 1px solid #e2e8f0;"><code>16px</code></td>
+                <td style="padding: 0.75rem; border-bottom: 1px solid #e2e8f0;">基础字号</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h2>覆盖主题</h2>
+          <p>在你的全局 CSS 中重新定义变量：</p>
+
+          <pre><code>{`/* src/styles/theme.css */
+:root {
+  --dui-primary: #8b5cf6;  /* 紫色主题 */
+  --dui-radius-md: 16px;   /* 更大的圆角 */
+  --dui-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+@import '@dui/core/dist/style.css';`}</code></pre>
+
+          <h2>暗色模式</h2>
+          <p>利用 CSS 媒体查询或 class 切换启用暗色模式：</p>
+
+          <pre><code>{`/* 媒体查询方式（自动跟随系统） */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --dui-bg: #0f172a;
+    --dui-text: #f1f5f9;
+  }
+}
+
+/* class 方式（手动切换） */
+.dark {
+  --dui-bg: #0f172a;
+  --dui-text: #f1f5f9;
+}`}</code></pre>
+
+          <h2>组件级定制</h2>
+          <p>你也可以针对单个组件使用 <code>@apply</code>：</p>
+
+          <pre><code>{`.custom-button {
+  @apply bg-gradient-to-r from-purple-600 to-pink-600;
+}`}</code></pre>
+
+          <div class="callout warning">
+            <strong>注意：</strong> 覆盖变量必须在导入 DUI 样式之前生效，否则会被覆盖。
+          </div>
+
+          <nav class="doc-nav">
+            <a href="/components" class="doc-nav-link">
+              <span class="doc-nav-label">← 上一页</span>
+              <span class="doc-nav-title">组件</span>
+            </a>
+            <a href="/layout" class="doc-nav-link" style="text-align: right;">
+              <span class="doc-nav-label">下一页 →</span>
+              <span class="doc-nav-title">布局</span>
+            </a>
+          </nav>
+        </article>
+      </main>
+    </div>
+
+    <script set:html={`      (function() {
+        const menuToggle = document.getElementById('menuToggle');
+        const sidebar = document.getElementById('sidebar');
+        const overlay = document.getElementById('sidebarOverlay');
+        
+        if (!menuToggle || !sidebar) return;
+
+        function toggleMenu() {
+          menuToggle.classList.toggle('active');
+          sidebar.classList.toggle('active');
+          overlay.classList.toggle('active');
+          document.body.style.overflow = sidebar.classList.contains('active') ? 'hidden' : '';
+        }
+
+        menuToggle.addEventListener('click', toggleMenu);
+        overlay.addEventListener('click', toggleMenu);
+
+        const navLinks = sidebar.querySelectorAll('.nav-link');
+        navLinks.forEach(link => {
+          link.addEventListener('click', function() {
+            if (window.innerWidth <= 768) {
+              toggleMenu();
+            }
+          });
+        });
+
+        document.addEventListener('keydown', function(e) {
+          if (e.key === 'Escape' && sidebar.classList.contains('active')) {
+            toggleMenu();
+          }
+        });
+      })();
+    `} />
+  </body>
+</html>

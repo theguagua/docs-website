@@ -1,0 +1,163 @@
+---
+import '../styles/global.css';
+---
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>文档 - DUI 设计系统</title>
+  </head>
+  <body>
+    <div class="doc-layout">
+      <header class="doc-header">
+        <div style="display: flex; align-items: center;">
+          <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+          <div class="logo">📚 DUI Docs</div>
+        </div>
+        <input type="text" class="search-box" placeholder="搜索文档…" />
+      </header>
+
+      <aside class="doc-sidebar" id="sidebar">
+        <nav>
+          <div class="nav-group">
+            <div class="nav-group-title">开始</div>
+            <a href="/" class="nav-link active">简介</a>
+            <a href="/installation" class="nav-link">安装</a>
+            <a href="/quickstart" class="nav-link">快速开始</a>
+          </div>
+
+          <div class="nav-group">
+            <div class="nav-group-title">核心</div>
+            <a href="/components" class="nav-link">组件</a>
+            <a href="/theming" class="nav-link">主题</a>
+            <a href="/layout" class="nav-link">布局</a>
+          </div>
+
+          <div class="nav-group">
+            <div class="nav-group-title">进阶</div>
+            <a href="/performance" class="nav-link">性能优化</a>
+            <a href="/accessibility" class="nav-link">无障碍</a>
+            <a href="/contributing" class="nav-link">贡献指南</a>
+          </div>
+        </nav>
+      </aside>
+
+      <!-- Overlay for mobile -->
+      <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+      <main class="doc-main">
+        <article class="doc-content">
+          <h1 class="doc-title">DUI 设计系统</h1>
+
+          <p>DUI（Design UI）是一个现代化、轻量级的设计系统，帮助团队快速构建一致的用户界面。它提供了一套完整的组件、工具和最佳实践。</p>
+
+          <div class="callout info">
+            <strong>新版本：</strong> DUI v2.0 已发布！查看 <a href="/migration">迁移指南</a> 了解更新内容。
+          </div>
+
+          <h2>为什么选择 DUI？</h2>
+          <ul>
+            <li><strong>轻量高效：</strong> 核心仅 15KB gzipped，零运行时开销</li>
+            <li><strong>现代化设计：</strong> 遵循最新的设计趋势，圆角、阴影、动效一应俱全</li>
+            <li><strong>TypeScript 原生：</strong> 完整的类型定义，开发体验极佳</li>
+            <li><strong>主题灵活：</strong> CSS 变量系统，轻松定制品牌色</li>
+            <li><strong>无障碍友好：</strong> 符合 WCAG 2.1 AA 标准</li>
+          </ul>
+
+          <h2>快速上手</h2>
+          <p>只需三步，即可在你的项目中使用 DUI：</p>
+
+          <pre><code>{`npm install @dui/core @dui/react
+# 或
+yarn add @dui/core @dui/react`}</code></pre>
+
+          <p>然后在你的应用中导入：</p>
+
+          <pre><code>{`import { Button, Card } from '@dui/react';
+import '@dui/core/dist/style.css';`}</code></pre>
+
+          <div class="callout success">
+            <strong>提示：</strong> 支持 React 18+、Vue 3+ 和 Solid.js。查看 <a href="/frameworks">框架集成</a>。
+          </div>
+
+          <h2>核心概念</h2>
+          <p>DUI 围绕几个核心设计原则构建：</p>
+
+          <h3>1. 组合优先</h3>
+          <p>所有组件都遵循组合模式，你可以自由组合子组件来构建复杂的 UI：</p>
+          <pre><code>{`<Card>
+  <Card.Header>标题</Card.Header>
+  <Card.Body>内容</Card.Body>
+  <Card.Footer>操作</Card.Footer>
+</Card>`}</code></pre>
+
+          <h3>2. 响应式设计</h3>
+          <p>内置响应式断点，通过简单的 prop 即可控制不同屏幕下的表现：</p>
+          <pre><code>{`<Grid cols={{ base: 1, md: 2, lg: 3 }}>
+  <Card />
+  <Card />
+  <Card />
+</Grid>`}</code></pre>
+
+          <h3>3. 主题系统</h3>
+          <p>通过 CSS 变量覆盖默认主题，支持亮色/暗色模式切换：</p>
+          <pre><code>{`:root {
+  --dui-primary: #6366f1;
+  --dui-radius: 8px;
+}`}</code></pre>
+
+          <nav class="doc-nav">
+            <a href="/installation" class="doc-nav-link">
+              <span class="doc-nav-label">← 上一页</span>
+              <span class="doc-nav-title">安装</span>
+            </a>
+            <a href="/quickstart" class="doc-nav-link" style="text-align: right;">
+              <span class="doc-nav-label">下一页 →</span>
+              <span class="doc-nav-title">快速开始</span>
+            </a>
+          </nav>
+        </article>
+      </main>
+    </div>
+
+    <script set:html={`      (function() {
+        const menuToggle = document.getElementById('menuToggle');
+        const sidebar = document.getElementById('sidebar');
+        const overlay = document.getElementById('sidebarOverlay');
+        
+        if (!menuToggle || !sidebar) return;
+
+        function toggleMenu() {
+          menuToggle.classList.toggle('active');
+          sidebar.classList.toggle('active');
+          overlay.classList.toggle('active');
+          document.body.style.overflow = sidebar.classList.contains('active') ? 'hidden' : '';
+        }
+
+        menuToggle.addEventListener('click', toggleMenu);
+        overlay.addEventListener('click', toggleMenu);
+
+        const navLinks = sidebar.querySelectorAll('.nav-link');
+        navLinks.forEach(link => {
+          link.addEventListener('click', function() {
+            if (window.innerWidth <= 768) {
+              toggleMenu();
+            }
+          });
+        });
+
+        document.addEventListener('keydown', function(e) {
+          if (e.key === 'Escape' && sidebar.classList.contains('active')) {
+            toggleMenu();
+          }
+        });
+      })();
+    `} />
+  </body>
+</html>
